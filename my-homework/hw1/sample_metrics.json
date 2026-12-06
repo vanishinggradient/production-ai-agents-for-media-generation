@@ -1,0 +1,96 @@
+{
+  "_fixture": "Made-up timings for testing cost.py. Not a measured run and not a nebius bill.",
+  "schema_version": 1,
+  "mode": "endpoint",
+  "startup_s": null,
+  "ready_wait_s": 218.4,
+  "load_s": null,
+  "latency_s": [
+    3.182,
+    2.441,
+    2.309,
+    2.512,
+    2.367,
+    2.598,
+    2.284,
+    2.733,
+    2.455,
+    2.611
+  ],
+  "billable_s": null,
+  "billing_basis": "unavailable",
+  "config": {
+    "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+    "prompt": "FIXTURE: whatever prompt the run used; timings here are invented",
+    "seed": 7,
+    "params": {
+      "width": 512,
+      "height": 512,
+      "num_inference_steps": 20,
+      "guidance_scale": 4.5,
+      "negative_prompt": ""
+    }
+  },
+  "env": {
+    "driver": null,
+    "cuda": null,
+    "torch": null,
+    "diffusers": null,
+    "peak_vram_gb": null,
+    "gpu": "L40S"
+  },
+  "assets": [
+    {
+      "file": "asset-000.png",
+      "bytes": 393000,
+      "sha256": "1bbcad29320f20847a515cc854063cda0ddaea20cdcff45eb6b5e0e9ee15fbd4"
+    },
+    {
+      "file": "asset-001.png",
+      "bytes": 393137,
+      "sha256": "042896dc1966b8a6214e5383aba5b8b931cfa049d17aafa37eb8a77c859b95da"
+    },
+    {
+      "file": "asset-002.png",
+      "bytes": 393274,
+      "sha256": "dba0082ec68e72d47fa926dcc91fb9b00961ceb4342554a0c2aa567144a5a6d3"
+    },
+    {
+      "file": "asset-003.png",
+      "bytes": 393411,
+      "sha256": "dfd5922f5aa9441e95d21ed58bb9f2209a004912a1232e89f75f725bd37f3d4a"
+    },
+    {
+      "file": "asset-004.png",
+      "bytes": 393548,
+      "sha256": "8c09b37123eb0d9dcec63788149e576b1614ed481ad002512d0a47a09cbf59fc"
+    },
+    {
+      "file": "asset-005.png",
+      "bytes": 393685,
+      "sha256": "c1db13ab836db24060490c83b83c089adb1ce9e6e1899d81e02d398cec22e6b1"
+    },
+    {
+      "file": "asset-006.png",
+      "bytes": 393822,
+      "sha256": "01dc6054f16adcd6557fd9261016d679b2b3ad2b4b1da6d19449e8ebe02697bf"
+    },
+    {
+      "file": "asset-007.png",
+      "bytes": 393959,
+      "sha256": "bf7be128c7d4dc05da04c62f93c864bf00620d58d53613b228ba8085440cf858"
+    },
+    {
+      "file": "asset-008.png",
+      "bytes": 394096,
+      "sha256": "f3bc822097333cae6697b15854e917ef62e98a4a6a6be0ca0cc616912f3dea9a"
+    },
+    {
+      "file": "asset-009.png",
+      "bytes": 394233,
+      "sha256": "4dc776a81b9ac9c85a9364a5050815faf826211393fae0b7fbce9b93f45a4cdf"
+    }
+  ],
+  "status": "completed",
+  "run_date": "2026-12-07"
+}
