@@ -2,15 +2,18 @@
 
 Paste each answer into the matching box on the [Module 1 form](https://courses.datatalks.club/production-ai-agents-generative-media/homework/module1).
 
-Q6 and Q7 need the run. Fill them from `cost.py` output, not from `sample_metrics.json`.
+Run: 10 images on a preemptible L40S Endpoint, eu-north1, 7 Dec 2026. Timings in `run/metrics.json`, images in `run/`. Rate $0.81/h, the console's estimate for this Endpoint (GPU plus disk).
 
-## Before the run
-
-In `nb-first-generation-local.ipynb`, the generation cell loops `for index in range(3)`. Change it to `range(10)` before running. The homework needs 10 assets in one run, and the cell records only as many latencies as it loops.
+```
+Median generation     3.343 s per asset
+Fixed cost per run    $0.0765  (startup 162 s + model ready 178 s)
+Cost per asset        $0.000752
+N = 1000              $0.000829 per asset
+```
 
 ## Q1. The idea, and why
 
-Every kid I know wants a picture where they are inside the story, and parents keep asking for something more personal than a shop-bought card. So I am making a personalised story card: one recurring fox character, one scene per child, with the scene built from that child's wish in a small CSV. I picked it because the course's own `kids.csv` already has the names, ages and wishes, so Homework 3 can scale the same idea to 200 records without starting over.
+A holiday card illustration for one kid, drawn from their wish: this run is Emma, 7, who wished for a telescope, so it's a brass telescope on snow with presents under a starry sky. I picked it because the course's kids.csv already has a name, age and wish per child, so the same idea scales to 200 cards in Homework 3.
 
 ## Q2. Model
 
@@ -32,11 +35,11 @@ L40S
 
 ## Q6. Median generation time per asset
 
-FROM RUN: median s
+3.34
 
 ## Q7. Projected cost per asset at N = 1000
 
-FROM RUN: cost.py N=1000 line
+0.00083
 
 ## After the run
 
