@@ -1,0 +1,84 @@
+{
+  "Q4": {
+    "verdicts": {
+      "02-first-image.png": "PASS",
+      "2b_gift_under_stars.webp": "RETRY",
+      "h100_k01_illustration.png": "PASS"
+    },
+    "passes": 2
+  },
+  "Q5": {
+    "matches": 15,
+    "verdicts": [
+      [
+        "02-first-image.png",
+        "PASS"
+      ],
+      [
+        "02-first-image.png",
+        "PASS"
+      ],
+      [
+        "02-first-image.png",
+        "PASS"
+      ],
+      [
+        "02-first-image.png",
+        "PASS"
+      ],
+      [
+        "02-first-image.png",
+        "PASS"
+      ],
+      [
+        "2b_gift_under_stars.webp",
+        "RETRY"
+      ],
+      [
+        "2b_gift_under_stars.webp",
+        "RETRY"
+      ],
+      [
+        "2b_gift_under_stars.webp",
+        "RETRY"
+      ],
+      [
+        "2b_gift_under_stars.webp",
+        "RETRY"
+      ],
+      [
+        "2b_gift_under_stars.webp",
+        "RETRY"
+      ],
+      [
+        "h100_k01_illustration.png",
+        "RETRY"
+      ],
+      [
+        "h100_k01_illustration.png",
+        "RETRY"
+      ],
+      [
+        "h100_k01_illustration.png",
+        "RETRY"
+      ],
+      [
+        "h100_k01_illustration.png",
+        "RETRY"
+      ],
+      [
+        "h100_k01_illustration.png",
+        "RETRY"
+      ]
+    ]
+  },
+  "Q6": {
+    "reviews": 2,
+    "review_verdicts": {
+      "h100_k01_illustration.png": "RETRY",
+      "2b_gift_under_stars.webp": "RETRY"
+    },
+    "clips": null,
+    "agent_output": "Unfortunately, I can't finish Emma's card with a video \u2014 here's what happened:\n\n**Both keyframe options failed review:**\n1. **Option 1** (`2b_gift_under_stars.webp`) \u2014 showed a child holding the telescope, which breaks the \"no people or faces\" rule, and it was missing the Christmas tree and presents from the brief.\n2. **Option 2** (`h100_k01_illustration.png`) \u2014 was otherwise on-brief (telescope, snow, starry sky, tree, presents), but had a small artist signature in the bottom-right corner, which breaks the \"no readable text or letters\" rule.\n\nI tried to regenerate both with the reviewers' fixes applied (empty scene with no characters, explicit \"no text, no signature, no watermark\" instructions), but no more keyframe batches were available, so there's no approved keyframe to make a video from \u2014 and I won't build a clip from an unreviewed one.\n\n**How to get the card made:** If you send the idea again (or tweak it, e.g. \"telescope standing alone on snow, no characters anywhere\"), I can generate a fresh batch of keyframes and hopefully land one that passes, then turn it into the animated clip."
+  }
+}
