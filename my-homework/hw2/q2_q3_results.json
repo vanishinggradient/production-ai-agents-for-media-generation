@@ -1,0 +1,17 @@
+{
+  "images": 4,
+  "runs": [
+    {
+      "seconds": 211.50960888699046,
+      "paths": [
+        "out/jobs/images-20261215-032206/image-0.png",
+        "out/jobs/images-20261215-032206/image-1.png",
+        "out/jobs/images-20261215-032206/image-2.png",
+        "out/jobs/images-20261215-032206/image-3.png"
+      ]
+    }
+  ],
+  "wall_s": 249.23985365100089,
+  "output": "['out/jobs/images-20261215-032206/image-0.png', 'out/jobs/images-20261215-032206/image-1.png', 'out/jobs/images-20261215-032206/image-2.png', 'out/jobs/images-20261215-032206/image-3.png']",
+  "cost_per_image": 0.030404506277504878
+}

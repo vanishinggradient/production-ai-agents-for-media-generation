@@ -1,0 +1,9 @@
+{
+  "tool_calls": 3,
+  "sequence": [
+    "start_endpoint",
+    "generate_image",
+    "stop_endpoint"
+  ],
+  "output": "The keyframe is ready:\n\n`out/quickstart/qwen_20261215-032350_vdr.png`\n\nIt shows Leo's wished-for red bicycle with a big bow on the handlebars, on a sunlit green lawn, with balloons tied to the fence behind it \u2014 all in a whimsical children's-book style, with no people, text, or logos. The GPU endpoint has been stopped."
+}
