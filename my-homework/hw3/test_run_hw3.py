@@ -4,6 +4,7 @@ import asyncio
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import run_hw3
@@ -23,8 +24,35 @@ class FakeBatch:
         return f"job-{label}"
 
 
+class FakeCompletions:
+    """Capture the messages that reach the OpenAI client."""
+
+    def __init__(self) -> None:
+        self.requests: list[list[dict]] = []
+
+    async def create(self, *_args, **kwargs):
+        self.requests.append(kwargs["messages"])
+        return "ok"
+
+
+class FakeJudge:
+    """The nested client shape that make_judge wraps."""
+
+    def __init__(self) -> None:
+        self.completions = FakeCompletions()
+        self.model = SimpleNamespace(
+            client=SimpleNamespace(
+                chat=SimpleNamespace(completions=self.completions)
+            )
+        )
+
+
 def fake_clock() -> datetime:
     return datetime(2026, 12, 21, 0, 0, tzinfo=UTC)
+
+
+def late_clock() -> datetime:
+    return datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
 
 
 def make_fakes(monkeypatch, groups, before_ids, resume_ids, drawn, *, job_minutes=10):
@@ -181,7 +209,9 @@ def test_end_to_end_with_fakes(tmp_path, monkeypatch):
     )
 
     summary = asyncio.run(
-        run_hw3.execute_run(config, batch, judge=object(), out_dir=tmp_path)
+        run_hw3.execute_run(
+            config, batch, judge=object(), clock=fake_clock, out_dir=tmp_path
+        )
     )
 
     assert list(summary) == run_hw3.SUMMARY_KEYS
@@ -227,7 +257,9 @@ def test_budget_limit_stops_submission(tmp_path, monkeypatch):
     )
 
     summary = asyncio.run(
-        run_hw3.execute_run(config, batch, judge=object(), out_dir=tmp_path)
+        run_hw3.execute_run(
+            config, batch, judge=object(), clock=fake_clock, out_dir=tmp_path
+        )
     )
 
     assert summary["outcome"] == "budget_limit"
@@ -255,7 +287,13 @@ def test_custom_spot_rate_changes_total_cost(tmp_path, monkeypatch):
             spot_rate=rate,
         )
         summary = asyncio.run(
-            run_hw3.execute_run(config, batch, judge=object(), out_dir=tmp_path / name)
+            run_hw3.execute_run(
+                config,
+                batch,
+                judge=object(),
+                clock=fake_clock,
+                out_dir=tmp_path / name,
+            )
         )
         totals[name] = summary["total_cost_usd"]
 
@@ -281,9 +319,126 @@ def test_review_cap_limits_judge_calls(tmp_path, monkeypatch):
     )
 
     summary = asyncio.run(
-        run_hw3.execute_run(config, batch, judge=object(), out_dir=tmp_path)
+        run_hw3.execute_run(
+            config, batch, judge=object(), clock=fake_clock, out_dir=tmp_path
+        )
     )
 
     assert summary["completed_records"] == 200
     assert summary["reviewed_illustrations"] == 7
     assert summary["accepted_illustrations"] == 7
+
+
+def test_make_judge_merges_leading_system_messages(monkeypatch):
+    fake = FakeJudge()
+    monkeypatch.setattr(run_hw3, "live_judge", lambda: fake)
+    judge = run_hw3.make_judge()
+    completions = judge.model.client.chat.completions
+
+    asyncio.run(
+        completions.create(
+            model="test",
+            messages=[
+                {"role": "system", "content": "first"},
+                {"role": "system", "content": "second"},
+                {"role": "user", "content": "hello"},
+            ],
+        )
+    )
+    assert completions.requests[0] == [
+        {"role": "system", "content": "first\n\nsecond"},
+        {"role": "user", "content": "hello"},
+    ]
+
+    asyncio.run(
+        completions.create(
+            model="test",
+            messages=[
+                {"role": "system", "content": "only"},
+                {"role": "user", "content": "hello"},
+            ],
+        )
+    )
+    assert completions.requests[1] == [
+        {"role": "system", "content": "only"},
+        {"role": "user", "content": "hello"},
+    ]
+
+
+def test_review_retry_then_error(tmp_path, monkeypatch, capsys):
+    orders = run_hw3.load_orders()
+    groups = run_hw3.split_kids(orders, 25)
+    before_ids = [order["id"] for order in groups[0][:5]]
+    resume_ids = [order["id"] for order in groups[0][5:]]
+    batch = make_fakes(monkeypatch, groups, before_ids, resume_ids, set(resume_ids))
+    calls: dict[str, int] = {}
+
+    async def flaky_review(_batch, _label, job_id, order, _judge, *, brief=None):
+        child = order["id"]
+        calls[child] = calls.get(child, 0) + 1
+        if child == "k01" and calls[child] == 1:
+            raise RuntimeError("temporary judge error")
+        if child == "k02":
+            raise RuntimeError("judge still failing")
+        return {
+            "id": child,
+            "verdict": "PASS",
+            "job_id": job_id,
+            "tokens_in": 100,
+            "tokens_out": 20,
+        }
+
+    monkeypatch.setattr(run_hw3, "review_picture", flaky_review)
+    config = run_hw3.Config(
+        run_name="hw3-test",
+        bucket="fake",
+        parallel=1,
+        budget_usd=10.0,
+        review="3",
+    )
+
+    summary = asyncio.run(
+        run_hw3.execute_run(
+            config, batch, judge=object(), clock=fake_clock, out_dir=tmp_path
+        )
+    )
+
+    assert calls["k01"] == 2
+    assert calls["k02"] == 2
+    assert calls["k03"] == 1
+    assert summary["reviewed_illustrations"] == 2
+    assert summary["accepted_illustrations"] == 2
+    assert "Review errors: 1" in capsys.readouterr().out
+
+
+def test_wall_min_uses_first_job_created_at(tmp_path, monkeypatch):
+    orders = run_hw3.load_orders()
+    groups = run_hw3.split_kids(orders, 25)
+    before_ids = [order["id"] for order in groups[0][:5]]
+    resume_ids = [order["id"] for order in groups[0][5:]]
+    batch = make_fakes(monkeypatch, groups, before_ids, resume_ids, set(resume_ids))
+    config = run_hw3.Config(
+        run_name="hw3-test",
+        bucket="fake",
+        parallel=1,
+        budget_usd=10.0,
+        deadline_min=1000.0,
+        review="0",
+    )
+
+    summary = asyncio.run(
+        run_hw3.execute_run(
+            config, batch, judge=object(), clock=late_clock, out_dir=tmp_path
+        )
+    )
+
+    assert summary["actual_wall_min"] == 180.0
+
+
+def test_job_start_time_falls_back(monkeypatch):
+    def missing(_job_id):
+        raise RuntimeError("no receipt")
+
+    monkeypatch.setattr(run_hw3, "job_info", missing)
+    fallback = datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
+    assert run_hw3.job_start_time("missing", fallback) == fallback

@@ -258,6 +258,55 @@ def write_outputs(
     (out_dir / "answers.md").write_text("\n".join(answers))
 
 
+def merge_leading_system_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Join consecutive leading system messages into one, separated by a blank line.
+
+    google/gemma-3-27b-it on Token Factory rejects [system, system, user]. The
+    lesson judge sends two system messages (instructions plus the PromptedOutput
+    template), so merge them before the request leaves the client.
+    """
+    count = 0
+    while count < len(messages) and messages[count].get("role") == "system":
+        count += 1
+    if count < 2:
+        return messages
+    texts = [_content_text(message.get("content")) for message in messages[:count]]
+    merged = {**messages[0], "content": "\n\n".join(texts)}
+    return [merged, *messages[count:]]
+
+
+def _content_text(content: Any) -> str:
+    """Read the text from an OpenAI message content string or part list."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for part in content:
+            if isinstance(part, dict) and isinstance(part.get("text"), str):
+                parts.append(part["text"])
+            elif isinstance(part, str):
+                parts.append(part)
+        return "\n\n".join(parts)
+    return "" if content is None else str(content)
+
+
+def make_judge() -> Any:
+    """Build the live judge and merge leading system messages before the request."""
+    judge = live_judge()
+    completions = judge.model.client.chat.completions
+    original = completions.create
+
+    async def create(*args: Any, **kwargs: Any) -> Any:
+        if "messages" in kwargs:
+            kwargs["messages"] = merge_leading_system_messages(kwargs["messages"])
+        elif args:
+            args = (merge_leading_system_messages(args[0]), *args[1:])
+        return await original(*args, **kwargs)
+
+    completions.create = create
+    return judge
+
+
 def record_attempt(
     batch: SpotBatch,
     label: str,
@@ -288,6 +337,20 @@ def active_jobs(labels: Iterable[str], job_ids: dict[str, str]) -> int:
         if state not in TERMINAL:
             count += 1
     return count
+
+
+def job_start_time(job_id: str, fallback: datetime) -> datetime:
+    """Use the first Job's creation time so a rerun counts the whole run."""
+    try:
+        return datetime.fromisoformat(job_info(job_id)["metadata"]["created_at"])
+    except Exception:
+        return fallback
+
+
+def short_error(exc: BaseException, limit: int = 200) -> str:
+    """One short line for a judge failure, without a traceback."""
+    text = str(exc).strip().replace("\n", " ")
+    return (text or exc.__class__.__name__)[:limit]
 
 
 def cancel_unfinished(submitted: list[tuple[str, str]]) -> None:
@@ -328,10 +391,14 @@ async def execute_run(
     reviewed_pictures: list[dict[str, Any]] = []
 
     t0 = clock()
+    wall_start = t0
     try:
         # Group 1: pause after a few pictures, cancel, then snapshot the complete PNGs.
         first_label = labels[0]
         first_job = submit_pausing_worker(batch, first_label, groups[0], config.pause_after)
+        # The wall clock spans the original run, including a rerun. The deadline
+        # check below still uses t0 so a rerun does not skip finished groups.
+        wall_start = job_start_time(first_job, t0)
         job_ids[first_label] = first_job
         submitted.append((first_label, first_job))
         peak = max(peak, active_jobs([first_label], job_ids))
@@ -394,6 +461,7 @@ async def execute_run(
             raise RuntimeError("No complete PNGs were saved. Nothing to review.")
 
         limit = None if config.review == "all" else int(config.review)
+        review_errors = 0
         for order in orders:
             if order["id"] not in pictures:
                 continue
@@ -405,18 +473,41 @@ async def execute_run(
                 f"Must show: a child using this gift: {order['wishlist']}.\n"
                 "Must not show: lettering or logos."
             )
-            review = await review_picture(
-                batch,
-                label,
-                job_ids[label],
-                order,
-                judge,
-                brief=brief,
-            )
+            try:
+                review = await review_picture(
+                    batch,
+                    label,
+                    job_ids[label],
+                    order,
+                    judge,
+                    brief=brief,
+                )
+            except Exception as exc:
+                print(
+                    f"Review failed for {order['id']}: {short_error(exc)}. Retrying once.",
+                    flush=True,
+                )
+                try:
+                    review = await review_picture(
+                        batch,
+                        label,
+                        job_ids[label],
+                        order,
+                        judge,
+                        brief=brief,
+                    )
+                except Exception as retry_exc:
+                    review = {
+                        "id": order["id"],
+                        "verdict": "ERROR",
+                        "reasons": [short_error(retry_exc)],
+                    }
+                    review_errors += 1
             reviewed_pictures.append(review)
             if len(reviewed_pictures) % 25 == 0:
                 print(f"Reviewed {len(reviewed_pictures)} pictures", flush=True)
 
+        print(f"Review errors: {review_errors}", flush=True)
         end = clock()
     except BaseException:
         cancel_unfinished(submitted)
@@ -424,7 +515,8 @@ async def execute_run(
 
     accepted = sum(review.get("verdict") == "PASS" for review in reviewed_pictures)
     reviewed = sum(
-        review.get("verdict") not in {"MISSING", "INVALID"} for review in reviewed_pictures
+        review.get("verdict") not in {"MISSING", "INVALID", "ERROR"}
+        for review in reviewed_pictures
     )
     if reviewed and accepted / reviewed < config.min_pass_rate and outcome == "completed":
         outcome = "pass_rate_below_minimum"
@@ -436,7 +528,7 @@ async def execute_run(
         outcome=outcome,
         job_ids=list(job_ids.values()),
         peak_parallel_jobs=peak,
-        wall_min=(end - t0).total_seconds() / 60,
+        wall_min=(end - wall_start).total_seconds() / 60,
         total_cost_usd=total_cost,
         accepted=accepted,
         reviewed=reviewed,
@@ -535,7 +627,7 @@ def main(argv: list[str] | None = None) -> int:
     if not config.bucket:
         raise SystemExit("Set BUCKET or pass --bucket.")
     batch = SpotBatch(config.bucket, run_id=config.run_name)
-    judge = live_judge()
+    judge = make_judge()
     summary = asyncio.run(execute_run(config, batch, judge))
     print(json.dumps(summary, indent=2))
     print((OUT / "answers.md").read_text())
