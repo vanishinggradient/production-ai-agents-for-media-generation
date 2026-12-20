@@ -1,0 +1,14 @@
+{
+  "id": "k03",
+  "name": "Child k03",
+  "job_id": "aijob-fake-first",
+  "key": "runs/03-batch-media-generation-at-scale/m3-fake/first/cards/k03/illustration.png",
+  "verdict": "RETRY",
+  "tokens_in": 560,
+  "tokens_out": 60,
+  "image_sha256": "36e3e3a3741804d61d66f3d40dc71b7a274e8226723765b8abfddb2249442d84",
+  "reasons": [
+    "A signature is visible in the bottom-right corner."
+  ],
+  "fix": "Change the image step."
+}

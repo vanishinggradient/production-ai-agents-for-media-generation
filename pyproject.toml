@@ -29,6 +29,7 @@ gpu = [
     "sentencepiece>=0.2,<0.3",
     "protobuf>=5,<8",
 ]
+tracing = ["mlflow==3.18.0"]  # lesson 4.3 (MLflow traces)
 dev = ["pytest>=8.0,<9", "ruff>=0.4,<1"]
 
 [project.scripts]
@@ -49,7 +50,7 @@ python_files = ["test_*.py"]
 line-length = 100
 target-version = "py312"
 # Lesson code imports its flat neighbours (models, tools, ...): first-party for isort
-src = [".", "01-consistent-media-generation-on-serverless-gpus/code", "02-multi-agent-media-workflows/code", "03-batch-media-generation-at-scale/code"]
+src = [".", "01-consistent-media-generation-on-serverless-gpus/code", "02-multi-agent-media-workflows/code", "03-batch-media-generation-at-scale/code", "04-evaluation-observability-production/code"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "C4", "UP"]

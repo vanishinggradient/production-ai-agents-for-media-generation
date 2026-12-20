@@ -1,0 +1,32 @@
+{
+  "run_id": "m4-reference-01-2a0dbe036108",
+  "fixture": false,
+  "source": "mlflow traces",
+  "computed_at": "2026-12-14T15:14:25+00:00",
+  "records": {
+    "valid": 25,
+    "reviewed": 25,
+    "accepted": 0,
+    "untimed": 5
+  },
+  "success_rate": 0.0,
+  "p95_time_per_asset_s": 1.222,
+  "cost_per_accepted_asset_usd": null,
+  "fixed_cost_share": 0.9699,
+  "rejected_gpu_share": 0.962,
+  "totals": {
+    "step_cost_usd": 0.007353,
+    "fixed_cost_usd": 0.236593,
+    "total_cost_usd": 0.243946,
+    "gpu_s": 22.484
+  },
+  "most_expensive_record": {
+    "record_id": "k06",
+    "cost_usd": 0.001632,
+    "cost_by_step": {
+      "image": 0.001523,
+      "judge": 8.8e-05,
+      "text": 2.1e-05
+    }
+  }
+}

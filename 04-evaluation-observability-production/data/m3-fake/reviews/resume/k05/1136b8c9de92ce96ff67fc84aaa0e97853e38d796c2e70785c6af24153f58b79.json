@@ -1,0 +1,12 @@
+{
+  "id": "k05",
+  "name": "Child k05",
+  "job_id": "aijob-fake-resume",
+  "key": "runs/03-batch-media-generation-at-scale/m3-fake/resume/cards/k05/illustration.png",
+  "verdict": "PASS",
+  "tokens_in": 560,
+  "tokens_out": 60,
+  "image_sha256": "2591a29fe77774ae9487cee539bc842b8da8de60bf01d8585644c86eea814976",
+  "reasons": [],
+  "fix": null
+}

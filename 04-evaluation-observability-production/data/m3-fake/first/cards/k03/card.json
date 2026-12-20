@@ -1,0 +1,9 @@
+{
+  "kid": {
+    "id": "k03",
+    "name": "Child k03",
+    "age": 6,
+    "wishlist": "a plush reindeer",
+    "prompt": "Fixture scene: a plush reindeer under a starry sky. No signatures."
+  }
+}

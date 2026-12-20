@@ -1,0 +1,29 @@
+{
+  "fake": true,
+  "run_id": "m3-fake",
+  "records": 8,
+  "completed_records": 8,
+  "outcome": "completed",
+  "job_ids": [
+    "aijob-fake-first",
+    "aijob-fake-resume"
+  ],
+  "peak_parallel_jobs": 1,
+  "actual_wall_min": 12.0,
+  "total_cost_usd": 0.12,
+  "accepted_illustrations": 6,
+  "reviewed_illustrations": 8,
+  "completed_before_interruption": [
+    "k01",
+    "k02",
+    "k03"
+  ],
+  "generated_on_resume": [
+    "k04",
+    "k05",
+    "k06",
+    "k07",
+    "k08"
+  ],
+  "regenerated_count": 0
+}

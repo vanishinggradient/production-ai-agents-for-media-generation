@@ -1,0 +1,12 @@
+# Per-run SLO for your Personalized Media Factory (lesson 4.4). A run passes only when all three targets hold.
+# These are example targets for the course. Set your own, and keep the `why` honest:
+# a target with no reason behind it is a guess.
+success_rate:
+  min: 0.90
+  why: Only judge-accepted assets count, so this also guards quality. Below 9 in 10, a 1,000-record run leaves 100+ records to fix by hand.
+p95_time_per_asset_s:
+  max: 60
+  why: At 60 s per asset, 10 parallel workers finish a 1,000-record run in under 2 hours.
+cost_per_accepted_asset_usd:
+  max: 0.012
+  why: The budget allows $12 per 1,000 accepted cards, start-up cost included.

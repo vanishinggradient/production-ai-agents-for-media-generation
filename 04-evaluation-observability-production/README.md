@@ -12,10 +12,10 @@ Measure → Improve → Understand → Decide
 > **Updated 13 Nov 2026.** This lesson plan replaces the earlier outline. Lessons may still change before the module starts.
 
 > [!NOTE]
-> This module builds on Modules 1 to 3: the cost terms from [1.5](../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md), the judge and rubric v1 from [2.5](../02-multi-agent-media-workflows/05-judge-loop.md), the run limits and run summary from [3.4](../03-batch-media-generation-at-scale/04-run-limits.md), and your Homework 3 run folder (`events.jsonl`, `metrics.json`, `summary.json`, `items/`, `dead_letter.jsonl`). If you skipped Homework 3, use the reference run published on Mon 14 Dec.
+> This module builds on Modules 1 to 3: the cost terms from [1.5](../01-consistent-media-generation-on-serverless-gpus/05-measuring-costs.md), the judge and rubric v1 from [2.4](../02-multi-agent-media-workflows/04-judge-loop.md), the run limits and run summary from [3.4](../03-batch-media-generation-at-scale/04-run-limits.md), and your Homework 3 run folder (`summary.json` and the judge's `reviews/` on your laptop, each Job group's `cards/` and `metrics_batch.json` in your bucket). If you skipped Homework 3, try 4.3 and 4.4 on the small fixture in [data/m3-fake](data/README.md).
 
 > [!WARNING]
-> 4.1 and 4.4 read existing run folders. 4.3 traces a 10-record run. 4.2 is optional and is the most expensive lesson in this module: it trains a LoRA and generates the golden set with the base and the tuned model. Set a `--timeout` on every Job and stop your Endpoints when you finish.
+> 4.1 and 4.4 read existing run folders. 4.3 traces your Module 3 run into your own MLflow, on a small CPU Devlab or your laptop. 4.2 is optional and is the most expensive lesson in this module: it trains a LoRA and generates the golden set with the base and the tuned model. Set a `--timeout` on every Job and stop your Endpoints when you finish.
 
 <p align="center">
   <img src="../images/diagram-evals-tracing-slo.png" alt="Module 4: a golden set and a quality baseline, a trace with cost and time per record, and an SLO with a go/no-go call" width="100%">
@@ -30,7 +30,7 @@ By the end of this module, you will be able to:
 * Trace a media-generation run with MLflow and compute success rate, p95 time per asset and cost per accepted asset
 * Set a per-run SLO, check a run against it, review interruption recovery, safety, permissions, model licences and AI-content marking, and make a go/no-go call
 
-Default path for the whole module: your Homework 3 run folder as input (or the reference run), the 2.5 judge with a pinned model, the prepared golden set, and MLflow running locally for traces. Each lesson writes its output to `runs/04-evaluation-observability-production/<run_id>/` and leaves your Homework 3 run folder unchanged: `labels.csv` and `evals.json` (4.1), `gate.json` (4.2), `trace_metrics.json` (4.3), `slo.md` and `readiness.md` (4.4). 4.4 also writes into your capstone brief.
+Default path for the whole module: your Homework 3 run folder as input (or the `data/m3-fake` fixture), the 2.5 judge with a pinned model, the prepared golden set, and your own MLflow for traces (a CPU Devlab or your laptop). Each lesson writes its output to `runs/04-evaluation-observability-production/<run_id>/` and leaves your Homework 3 run folder unchanged (only 4.3's optional live judge adds reviews for pictures that have none): `labels.csv` and `evals.json` (4.1), `gate.json` (4.2), `trace_metrics.json` (4.3), `slo.md` and `readiness.md` (4.4). 4.4 also writes into your capstone brief.
 
 ## Lessons
 
@@ -45,7 +45,8 @@ Module 4 has no homework. Apply it in your capstone: a golden set with human lab
 
 ## Module structure (proposed)
 
-One page per lesson at the module root, all code flat in `code/`, images in `images/`.
+One page per lesson at the module root, lesson code in `code/`, images in `images/`. 4.3 and 4.4 add a
+small fake run in `data/` and the reference run's filled outputs in `examples/`.
 
 ```text
 04-evaluation-observability-production/
@@ -55,7 +56,9 @@ One page per lesson at the module root, all code flat in `code/`, images in `ima
 ├── 03-tracing-mlflow.md
 ├── 04-production-readiness.md
 ├── images/
-└── code/                           # lesson code, filled in as each lesson is built
+├── data/m3-fake/                   # fixture run folder (4.3, 4.4)
+├── examples/m3-reference-run/      # filled outputs of the reference run (4.3, 4.4)
+└── code/                           # lesson code; code/devlab/ starts your MLflow (4.3)
 ```
 
 # Community Notes

@@ -1,0 +1,17 @@
+{
+  "k01": {
+    "key": "runs/03-batch-media-generation-at-scale/m3-fake/first/cards/k01/illustration.png",
+    "last_modified": "2026-12-01T10:00:01+00:00",
+    "sha256": "ee77cbc4d58e7c1ddce76e1757b4dc60f9a155014f62a66e2a1b1113f683d83e"
+  },
+  "k02": {
+    "key": "runs/03-batch-media-generation-at-scale/m3-fake/first/cards/k02/illustration.png",
+    "last_modified": "2026-12-01T10:00:02+00:00",
+    "sha256": "5b38aa191fe165654d233e6ede86c851bc796743a236e444edf47360b49171d5"
+  },
+  "k03": {
+    "key": "runs/03-batch-media-generation-at-scale/m3-fake/first/cards/k03/illustration.png",
+    "last_modified": "2026-12-01T10:00:03+00:00",
+    "sha256": "36e3e3a3741804d61d66f3d40dc71b7a274e8226723765b8abfddb2249442d84"
+  }
+}

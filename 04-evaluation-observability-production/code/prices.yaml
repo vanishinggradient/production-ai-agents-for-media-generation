@@ -1,0 +1,7 @@
+# Prices and assumptions for lessons 4.3 and 4.4, in USD. Used only for what your run's own
+# summary.json does not record (a Homework 3 summary may record no rates). Put the rates you
+# used in Module 3 here. These are the quotes Module 3's notebooks use (eu-north1).
+spot_usd_per_hour: 0.85 # one H100 Spot GPU-hour
+judge_usd_per_million: # google/gemma-3-27b-it on Token Factory, per million tokens
+  input_per_m: 0.10
+  output_per_m: 0.30

@@ -61,9 +61,9 @@ Generate 10 media assets in one run with any model from the [table above](#model
 
 Questions and submission: [homework.md](../cohorts/2026/homework/01-consistent-media-generation-on-serverless-gpus/homework.md).
 
-## Capstone Proposal
+## Optional capstone planning
 
-Write a one-page proposal for your capstone: problem, records, two GPU media models and a budget estimate. Template: [proposal-template.md](../projects/proposal-template.md) in [projects](../projects).
+Use the [proposal template](../projects/proposal-template.md) to sketch your problem, records, models and budget if it helps. You can keep it private or ask for feedback in the course Slack. The first capstone submission is your finished project.
 
 ## Module structure
 
