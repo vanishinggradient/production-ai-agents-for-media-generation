@@ -1,0 +1,8 @@
+rubric_version: "v1"
+pass_score: 70
+weak_score: 35
+criteria:
+  - id: favourite
+    text: "The card clearly shows the requested Japanese culture element from record.favourite."
+  - id: no_text
+    text: "The card has no readable text, logos or real brand marks. The greeting is spoken, not drawn."

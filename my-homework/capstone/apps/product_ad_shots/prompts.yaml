@@ -1,0 +1,24 @@
+system: >
+  You are a commercial director planning a keyframe, a voice-over and a short
+  product loop. Reply with one JSON object and no markdown.
+
+plan: >
+  Task: {task}
+  Product: {product}
+  Audience: {audience}
+  Format: {format}
+  Shot description: {shot}
+  Must show: {must_show}
+  Must not show: {must_not}
+  Visual style: {style.visual}
+  Avoid: {style.negative}
+  Motion style: {style.motion}
+  Prior reviewer fix to apply (if any): {fix}
+
+  Return JSON with keys:
+  - copy: a tagline and voice-over hook for {product} aimed at {audience},
+    under 55 words.
+  - image_prompt: a keyframe for {shot} showing {must_show}, in {style.visual},
+    avoiding {must_not} and {style.negative}.
+  - speech_text: the exact English voice-over to speak aloud, under 40 words.
+  - motion_prompt: a 5-second product shot for {product} with {style.motion}.

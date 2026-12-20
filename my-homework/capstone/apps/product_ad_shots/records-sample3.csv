@@ -1,0 +1,4 @@
+id,product,audience,format,shot,must_show,must_not,style
+ad001,Neem & Clay neem face wash,home cooks,1:1,a hand picking up the product in a bright kitchen,"the product, a hand, a bright surface","real brand names, logos, readable text, watermarks",clean_studio
+ad002,Neem & Clay saffron face oil,gift shoppers,9:16,the product on a textured cloth with fresh ingredients around it,"the product, fresh ingredients, a cloth","real brand names, logos, readable text, watermarks",cinematic
+ad003,Neem & Clay vetiver body mist,students,16:9,a close-up of the product label on a wooden shelf,"the product, the label, a wooden shelf","real brand names, logos, readable text, watermarks",clean_studio

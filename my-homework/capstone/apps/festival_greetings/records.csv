@@ -1,0 +1,101 @@
+id,name,role,favourite,language
+f001,Aarav Rao,cosplayer,taiko,en
+f002,Aarav Iyer,performer,origami,en
+f003,Aarav Sato,workshop helper,anime style,en
+f004,Aarav Menon,attendee,calligraphy,en
+f005,Aarav Tanaka,stage crew,ramen,en
+f006,Aarav Gupta,food stall volunteer,sakura,en
+f007,Aarav Suzuki,registration volunteer,tea ceremony,ja
+f008,Aarav Nair,ticketing volunteer,yukata,en
+f009,Aarav Kobayashi,cosplayer,hanabi,en
+f010,Aarav Shah,performer,matsuri,en
+f011,Meera Rao,workshop helper,taiko,en
+f012,Meera Iyer,attendee,origami,en
+f013,Meera Sato,stage crew,anime style,en
+f014,Meera Menon,food stall volunteer,calligraphy,ja
+f015,Meera Tanaka,registration volunteer,ramen,en
+f016,Meera Gupta,ticketing volunteer,sakura,en
+f017,Meera Suzuki,cosplayer,tea ceremony,en
+f018,Meera Nair,performer,yukata,en
+f019,Meera Kobayashi,workshop helper,hanabi,en
+f020,Meera Shah,attendee,matsuri,en
+f021,Haruto Rao,stage crew,taiko,ja
+f022,Haruto Iyer,food stall volunteer,origami,en
+f023,Haruto Sato,registration volunteer,anime style,en
+f024,Haruto Menon,ticketing volunteer,calligraphy,en
+f025,Haruto Tanaka,cosplayer,ramen,en
+f026,Haruto Gupta,performer,sakura,en
+f027,Haruto Suzuki,workshop helper,tea ceremony,en
+f028,Haruto Nair,attendee,yukata,ja
+f029,Haruto Kobayashi,stage crew,hanabi,en
+f030,Haruto Shah,food stall volunteer,matsuri,en
+f031,Ananya Rao,registration volunteer,taiko,en
+f032,Ananya Iyer,ticketing volunteer,origami,en
+f033,Ananya Sato,cosplayer,anime style,en
+f034,Ananya Menon,performer,calligraphy,en
+f035,Ananya Tanaka,workshop helper,ramen,ja
+f036,Ananya Gupta,attendee,sakura,en
+f037,Ananya Suzuki,stage crew,tea ceremony,en
+f038,Ananya Nair,food stall volunteer,yukata,en
+f039,Ananya Kobayashi,registration volunteer,hanabi,en
+f040,Ananya Shah,ticketing volunteer,matsuri,en
+f041,Ren Rao,cosplayer,taiko,en
+f042,Ren Iyer,performer,origami,ja
+f043,Ren Sato,workshop helper,anime style,en
+f044,Ren Menon,attendee,calligraphy,en
+f045,Ren Tanaka,stage crew,ramen,en
+f046,Ren Gupta,food stall volunteer,sakura,en
+f047,Ren Suzuki,registration volunteer,tea ceremony,en
+f048,Ren Nair,ticketing volunteer,yukata,en
+f049,Ren Kobayashi,cosplayer,hanabi,ja
+f050,Ren Shah,performer,matsuri,en
+f051,Ishita Rao,workshop helper,taiko,en
+f052,Ishita Iyer,attendee,origami,en
+f053,Ishita Sato,stage crew,anime style,en
+f054,Ishita Menon,food stall volunteer,calligraphy,en
+f055,Ishita Tanaka,registration volunteer,ramen,en
+f056,Ishita Gupta,ticketing volunteer,sakura,ja
+f057,Ishita Suzuki,cosplayer,tea ceremony,en
+f058,Ishita Nair,performer,yukata,en
+f059,Ishita Kobayashi,workshop helper,hanabi,en
+f060,Ishita Shah,attendee,matsuri,en
+f061,Kaito Rao,stage crew,taiko,en
+f062,Kaito Iyer,food stall volunteer,origami,en
+f063,Kaito Sato,registration volunteer,anime style,ja
+f064,Kaito Menon,ticketing volunteer,calligraphy,en
+f065,Kaito Tanaka,cosplayer,ramen,en
+f066,Kaito Gupta,performer,sakura,en
+f067,Kaito Suzuki,workshop helper,tea ceremony,en
+f068,Kaito Nair,attendee,yukata,en
+f069,Kaito Kobayashi,stage crew,hanabi,en
+f070,Kaito Shah,food stall volunteer,matsuri,ja
+f071,Diya Rao,registration volunteer,taiko,en
+f072,Diya Iyer,ticketing volunteer,origami,en
+f073,Diya Sato,cosplayer,anime style,en
+f074,Diya Menon,performer,calligraphy,en
+f075,Diya Tanaka,workshop helper,ramen,en
+f076,Diya Gupta,attendee,sakura,en
+f077,Diya Suzuki,stage crew,tea ceremony,ja
+f078,Diya Nair,food stall volunteer,yukata,en
+f079,Diya Kobayashi,registration volunteer,hanabi,en
+f080,Diya Shah,ticketing volunteer,matsuri,en
+f081,Yuki Rao,cosplayer,taiko,en
+f082,Yuki Iyer,performer,origami,en
+f083,Yuki Sato,workshop helper,anime style,en
+f084,Yuki Menon,attendee,calligraphy,ja
+f085,Yuki Tanaka,stage crew,ramen,en
+f086,Yuki Gupta,food stall volunteer,sakura,en
+f087,Yuki Suzuki,registration volunteer,tea ceremony,en
+f088,Yuki Nair,ticketing volunteer,yukata,en
+f089,Yuki Kobayashi,cosplayer,hanabi,en
+f090,Yuki Shah,performer,matsuri,en
+f091,Rohan Rao,workshop helper,taiko,ja
+f092,Rohan Iyer,attendee,origami,en
+f093,Rohan Sato,stage crew,anime style,en
+f094,Rohan Menon,food stall volunteer,calligraphy,en
+f095,Rohan Tanaka,registration volunteer,ramen,en
+f096,Rohan Gupta,ticketing volunteer,sakura,en
+f097,Rohan Suzuki,cosplayer,tea ceremony,en
+f098,Rohan Nair,performer,yukata,ja
+f099,Rohan Kobayashi,workshop helper,hanabi,en
+f100,Rohan Shah,attendee,matsuri,en

@@ -1,0 +1,25 @@
+system: >
+  You write warm, short thank-you messages for a Japanese culture festival in
+  Bengaluru. Reply with one JSON object and no markdown.
+
+plan: >
+  Task: {task}
+  Person: {name}
+  Role: {role}
+  Favourite Japanese culture element: {favourite}
+  Greeting language preference: {language}
+  Visual style: {style.visual}
+  Avoid: {style.negative}
+  Motion style: {style.motion}
+  Prior reviewer fix to apply (if any): {fix}
+
+  Return JSON with keys:
+  - copy: a warm 2-3 sentence thank-you under 55 words that mentions {favourite}.
+  - image_prompt: a festival scene with a generic person, not a real likeness,
+    enjoying {favourite}, in {style.visual}, avoiding {style.negative}.
+  - speech_text: the exact English thank-you to speak aloud, under 40 words.
+    Keep this English even when {language} is ja.
+  - motion_prompt: a 5-second gentle motion for the card, using {style.motion}.
+
+  If {language} is ja, you may add one short Japanese phrase to copy. Do not add
+  it to speech_text.
