@@ -1,0 +1,51 @@
+{
+  "records": 200,
+  "completed_records": 200,
+  "outcome": "completed: 200 of 200 pictures saved and reviewed; judge pass rate 54/200 (27%) is below the 50% minimum set before launch, so the quality limit was not met",
+  "job_ids": [
+    "aijob-e00sbdqk76nvj7n9md",
+    "aijob-e00gxw48fpaxztphpr",
+    "aijob-e00dk383vaxa6nn08t",
+    "aijob-e00q5pqx4nycxnp74f",
+    "aijob-e00s58y0yzgzmzcd2s",
+    "aijob-e00gyte7k0ztk0b692",
+    "aijob-e00nwgmn33y8pkf9ab",
+    "aijob-e00wrmxwcee3d0jxar",
+    "aijob-e00yr30vnneg7jwxhg"
+  ],
+  "peak_parallel_jobs": 1,
+  "actual_wall_min": 91.56,
+  "total_cost_usd": 2.3975,
+  "accepted_illustrations": 54,
+  "reviewed_illustrations": 200,
+  "completed_before_interruption": [
+    "k01",
+    "k02",
+    "k03",
+    "k04",
+    "k05"
+  ],
+  "generated_on_resume": [
+    "k06",
+    "k07",
+    "k08",
+    "k09",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16",
+    "k17",
+    "k18",
+    "k19",
+    "k20",
+    "k21",
+    "k22",
+    "k23",
+    "k24",
+    "k25"
+  ],
+  "regenerated_count": 0
+}
